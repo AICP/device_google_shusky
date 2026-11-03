@@ -43,7 +43,7 @@ lib_fixups: lib_fixups_user_type = {
         'com.google.edgetpu_app_service-V6-ndk',
         'com.google.edgetpu_vendor_service-V2-ndk',
         'vendor.google.whitechapel.audio.audioext@4.0',
-        'vendor.google.whitechapel.audio.extension-V7-ndk',
+        'vendor.google.whitechapel.audio.extension-V8-ndk',
     ): lib_fixup_vendor_suffix,
     'android.hardware.sensors-V2-ndk': lib_fixup_remove,
 }
@@ -58,8 +58,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/init/init.storage.rc',
     ) : blob_fixup()
         .regex_replace('ro.build.type=userdebug', 'ro.debuggable=1'),
-    'vendor/lib64/libedgetpu_litert.so': blob_fixup()
-        .clear_symbol_version('AHardwareBuffer_describe'),
     'vendor/lib64/libspeechenhancer.so': blob_fixup()
         .clear_symbol_version('AHardwareBuffer_allocate')
         .clear_symbol_version('AHardwareBuffer_describe')
@@ -97,22 +95,19 @@ def fix_vendor_file_list(file_list: FileList):
     for file_path in disable_checkelf_file_paths:
         file_list.get_file(file_path).set_arg(FileArgs.DISABLE_CHECKELF, True)
 
+    file_list.get_file('vendor/etc/vintf/manifest/manifest.xml').set_dst(
+        'vendor/etc/vintf/manifest/manifest_mapper_framework.xml'
+    )
+
     module_suffix_file_paths = [
         'vendor/lib64/com.google.edgetpu_app_service-V6-ndk.so',
         'vendor/lib64/com.google.edgetpu_vendor_service-V2-ndk.so',
         'vendor/lib64/vendor.google.whitechapel.audio.audioext@4.0.so',
-        'vendor/lib64/vendor.google.whitechapel.audio.extension-V7-ndk.so',
+        'vendor/lib64/vendor.google.whitechapel.audio.extension-V8-ndk.so',
     ]
 
     for file_path in module_suffix_file_paths:
         file_list.get_file(file_path).set_arg(FileArgs.MODULE_SUFFIX, '_vendor')
-
-    powerstats_service_file_path = (
-        'vendor/bin/hw/android.hardware.power.stats-service.pixel'
-    )
-    file_list.get_file(powerstats_service_file_path).set_arg(
-        FileArgs.REQUIRED, 'pixel_powerstats_xml'
-    )
 
 
 module.add_generated_proprietary_file(
