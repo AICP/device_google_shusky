@@ -1,0 +1,12 @@
+[
+  {
+    "repository":  "LineageOS/android_device_google_zuma",
+    "target_path": "device/google/zuma",
+    "branch":      "lineage-24.0"
+  },
+  {
+    "repository":  "LineageOS/android_device_google_shusky-kernels",
+    "target_path": "device/google/shusky-kernels",
+    "branch":      "lineage-24.0"
+  }
+]

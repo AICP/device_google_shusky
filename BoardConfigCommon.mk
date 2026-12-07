@@ -24,3 +24,6 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 
 # WiFi
 include $(DEVICE_PATH)/wifi/BoardConfig-wifi.mk
+
+# Reserve Space
+include vendor/aicp/config/BoardConfigReservedSize.mk
